@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import {
-  Mail, Lock, User as UserIcon, Eye, EyeOff, Asterisk,
+  Mail, Lock, User as UserIcon, Eye, EyeOff, Asterisk, ArrowLeft,
 } from 'lucide-react';
 import Logo from './Logo';
 import LanguageSwitcher from './LanguageSwitcher';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useLang } from '../i18n/LanguageContext';
 
-export default function Auth() {
+export default function Auth({ onBack }) {
   const { t } = useLang();
   const { signIn, signUp } = useAuth();
   const [mode, setMode] = useState('login');
@@ -51,10 +51,21 @@ export default function Auth() {
 
         {/* RIGHT — form panel */}
         <div className="auth2-right">
+          <button type="button" className="auth2-back" onClick={onBack}>
+            <ArrowLeft size={14} strokeWidth={2.4} />
+            {t('auth.backHome')}
+          </button>
+
           <div className="auth2-top-row">
-            <div className="auth2-logo">
+            <button
+              type="button"
+              className="auth2-logo"
+              onClick={onBack}
+              aria-label={t('auth.backHome')}
+              title={t('auth.backHome')}
+            >
               <Logo size={32} showText={false} />
-            </div>
+            </button>
             <LanguageSwitcher />
           </div>
 

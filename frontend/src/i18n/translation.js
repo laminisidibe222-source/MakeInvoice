@@ -162,6 +162,7 @@ export const translations = {
 
     // ─── Auth ───
     auth: {
+      backHome: 'Retour à l’accueil',
       leftEyebrow: 'Vous pouvez facilement',
       leftTitle: 'Accédez à votre espace personnel pour créer vos factures en toute clarté.',
       welcomeBack: 'Connectez-vous',
@@ -532,6 +533,7 @@ export const translations = {
 
     // ─── Auth ───
     auth: {
+      backHome: 'Back to home',
       leftEyebrow: 'You can easily',
       leftTitle: 'Access your personal space to create your invoices with clarity.',
       welcomeBack: 'Log in',

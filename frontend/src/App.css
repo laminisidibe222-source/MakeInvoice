@@ -4812,3 +4812,41 @@ html {
   .notes-row .notes-row-num:nth-of-type(2) { grid-column: 3; }
   .notes-row-total { grid-column: 4; font-size: 12px; }
 }
+
+/* Back to the landing page from the auth screen */
+.auth2-back {
+  align-self: flex-start;
+  width: max-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 6px 12px 6px 10px;
+  border: 1px solid #E3E6F6;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #5B6178;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s, transform 0.2s;
+}
+.auth2-back:hover {
+  color: #4F46E5;
+  border-color: #C9C2F7;
+  background: #F8F7FF;
+  transform: translateX(-2px);
+}
+.auth2-back:focus-visible { outline: 2px solid #A78BFA; outline-offset: 2px; }
+
+button.auth2-logo {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  border-radius: 10px;
+}
+button.auth2-logo:hover { opacity: 0.82; }
+button.auth2-logo:focus-visible { outline: 2px solid #A78BFA; outline-offset: 4px; }

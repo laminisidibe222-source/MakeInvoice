@@ -89,7 +89,7 @@ if (!session && !showAuth) {
 
 // Show the auth screen (sign up / login)
 if (!session) {
-  return <Auth />;
+  return <Auth onBack={() => setShowAuth(false)} />;
 }
 
  return (
