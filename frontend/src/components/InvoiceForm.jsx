@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { useLang } from '../i18n/LanguageContext';
 import { formatMoney, CURRENCY_OPTIONS } from '../utils/currencies';
+import NotesDropzone from './NotesDropzone';
 
 function Field({ label, icon: Icon, children, full, error, hint }) {
   return (
@@ -111,6 +112,31 @@ export default function InvoiceForm({ invoice, setInvoice, showErrors = false })
       ...p,
       items: p.items.filter((_, idx) => idx !== i),
     }));
+
+  /**
+   * Notes -> invoice: appended (never replaces what is already typed), and the
+   * client / VAT found in the notes only fill fields that are still empty.
+   */
+  const importNotes = ({ items: parsedItems, meta }) =>
+    setInvoice((p) => {
+      const existing = p.items.filter((i) => i.description.trim() || i.unitPrice > 0);
+      const items = [
+        ...existing,
+        ...parsedItems.map((i) => ({
+          description: i.description,
+          quantity: i.quantity || 1,
+          unitPrice: i.unitPrice || 0,
+        })),
+      ];
+      const patch = { items };
+      if (meta && meta.client && !p.client.name.trim()) {
+        patch.client = { ...p.client, name: meta.client };
+      }
+      if (meta && meta.taxRate != null && !Number(p.taxRate)) {
+        patch.taxRate = meta.taxRate;
+      }
+      return { ...p, ...patch };
+    });
 
   return (
     <section className="invoice-form">
@@ -277,6 +303,7 @@ export default function InvoiceForm({ invoice, setInvoice, showErrors = false })
           </div>
         </div>
         <div className="form-card-body">
+          <NotesDropzone onImport={importNotes} currency={currency} />
           <div className="items-list">
             {invoice.items.map((item, i) => (
               <div key={i} className="item-card">
