@@ -1,10 +1,12 @@
 import {
-  FileText, Eye, Download, Shield, CheckCircle2, ArrowRight,
-  Lock, Globe, Printer, Sparkles, Palette,
+  FileText, Eye, Download, Shield, CheckCircle2, ArrowRight, Lock, Globe,
+  Printer, Sparkles, Palette, Percent, Wand2, PenLine, Smartphone, Users,
 } from 'lucide-react';
 import Logo from './Logo';
 import LanguageSwitcher from './LanguageSwitcher';
+import Tilt3D from './Tilt3D';
 import { useLang } from '../i18n/LanguageContext';
+import './../landing.css';
 
 /* ============================================
    NAV
@@ -32,45 +34,94 @@ function Nav({ onGetStarted }) {
 }
 
 /* ============================================
-   HERO
+   HERO — 3D invoice stack
    ============================================ */
 function Hero({ onGetStarted }) {
   const { t } = useLang();
+
   return (
-    <section className="jl-hero">
-      <div className="jl-hero-inner">
-        <div className="jl-hero-text">
-          <h1 className="jl-hero-title">
-            {t('hero.titleLine1')}<br />
+    <section className="mi-hero">
+      <div className="mi-hero-grid">
+        <div>
+          <span className="mi-kicker">
+            <Sparkles size={12} strokeWidth={2.6} />
+            {t('lp.kicker')}
+          </span>
+
+          <h1>
+            {t('hero.titleLine1')}
+            <br />
             <em>{t('hero.titleLine2')}</em>
           </h1>
-          <p className="jl-hero-sub">{t('hero.subtitle')}</p>
-          <button className="jl-btn-primary" onClick={onGetStarted}>
-            {t('hero.cta')}
-            <ArrowRight size={16} />
-          </button>
+
+          <p className="mi-hero-sub">{t('hero.subtitle')}</p>
+
+          <div className="mi-hero-actions">
+            <button className="jl-btn-primary" onClick={onGetStarted}>
+              {t('hero.cta')}
+              <ArrowRight size={16} />
+            </button>
+            <a className="mi-hero-link" href="#notes">
+              {t('lp.ctaSecondary')}
+            </a>
+          </div>
+
+          <div className="mi-hero-chips">
+            <span><Download size={13} /> {t('lp.chip1')}</span>
+            <span><Percent size={13} /> {t('lp.chip2')}</span>
+            <span><Globe size={13} /> {t('lp.chip3')}</span>
+          </div>
         </div>
 
-        <div className="jl-hero-visual">
-          <div className="jl-invoice-mock">
-            <div className="jl-invoice-top">
-              <span className="jl-invoice-brand">Acme Studio</span>
-              <span className="jl-invoice-num">N° INV-042</span>
+        <div className="mi-stage">
+          <Tilt3D max={10} baseX={7} baseY={-11} radius={22}>
+            <div className="mi-card mi-card--main">
+              <div className="mi-card-top">
+                <div>
+                  <span className="mi-badge">
+                    <FileText size={11} strokeWidth={2.8} /> {t('lp.invoice')}
+                  </span>
+                  <div className="mi-card-brand" style={{ marginTop: 8 }}>Acme Studio</div>
+                </div>
+                <div style={{ textAlign: 'right' }}>
+                  <div className="mi-card-num">N° INV-042</div>
+                  <div className="mi-card-num">29 / 11 / 2026</div>
+                </div>
+              </div>
+
+              <div className="mi-card-client">
+                {t('preview.billedTo')}
+                <strong>Aly Diop</strong>
+              </div>
+
+              <div className="mi-lines">
+                <div className="mi-line"><span>{t('lp.item1')}</span><span>50 000 FCFA</span></div>
+                <div className="mi-line"><span>{t('lp.item2')}</span><span>25 000 FCFA</span></div>
+                <div className="mi-line"><span>{t('lp.vat')} (18%)</span><span>13 500 FCFA</span></div>
+              </div>
+
+              <div className="mi-total">
+                <span>{t('preview.grandTotal')}</span>
+                <strong>88 500 FCFA</strong>
+              </div>
+
+              <div className="mi-card-foot">
+                <span className="mi-pill">PDF</span>
+                <span className="mi-pill">XOF</span>
+                <span className="mi-pill mi-pill--green">{t('lp.paid')}</span>
+              </div>
             </div>
-            <div className="jl-invoice-client">
-              <span className="jl-invoice-label">{t('preview.billedTo')}</span>
-              <strong>John Smith</strong>
+
+            <div className="mi-chip mi-chip--1 mi-layer-2 mi-float">
+              <span className="mi-chip-icon"><Download size={13} strokeWidth={2.6} /></span>
+              <span>{t('lp.chipPdf')}<small>{t('lp.chipPdfSub')}</small></span>
             </div>
-            <div className="jl-invoice-lines">
-              <div><span>Consulting service</span><span>50 000 FCFA</span></div>
-              <div><span>Graphic design</span><span>25 000 FCFA</span></div>
-              <div><span>{t('whatIs.previewVat')} (18%)</span><span>13 500 FCFA</span></div>
+
+            <div className="mi-chip mi-chip--2 mi-layer-2 mi-float mi-float--slow">
+              <span className="mi-chip-icon mi-chip-icon--green"><CheckCircle2 size={13} strokeWidth={2.8} /></span>
+              <span>{t('lp.chipPaid')}<small>{t('lp.chipPaidSub')}</small></span>
             </div>
-            <div className="jl-invoice-total">
-              <span>{t('preview.grandTotal')}</span>
-              <strong>88 500 FCFA</strong>
-            </div>
-          </div>
+          </Tilt3D>
         </div>
       </div>
     </section>
@@ -78,68 +129,110 @@ function Hero({ onGetStarted }) {
 }
 
 /* ============================================
-   QUICK STRIP
+   MARQUEE
    ============================================ */
-function QuickStrip() {
+function Marquee() {
   const { t } = useLang();
-  const items = [
-    { icon: <Eye size={18} />, label: t('quickStrip.livePreview'), value: t('quickStrip.livePreviewDesc') },
-    { icon: <Download size={18} />, label: t('quickStrip.pdfExport'), value: t('quickStrip.pdfExportDesc') },
-    { icon: <Palette size={18} />, label: t('quickStrip.vatDiscounts'), value: t('quickStrip.vatDiscountsDesc') },
-  ];
+  const items = [t('lp.m1'), t('lp.m2'), t('lp.m3'), t('lp.m4'), t('lp.m5'), t('lp.m6')];
 
   return (
-    <section className="jl-strip">
-      <div className="jl-strip-inner">
-        {items.map((it, i) => (
-          <div className="jl-strip-item" key={i}>
-            <div className="jl-strip-icon">{it.icon}</div>
-            <div>
-              <div className="jl-strip-label">{it.label}</div>
-              <div className="jl-strip-value">{it.value}</div>
-            </div>
+    <div className="mi-marquee" aria-hidden="true">
+      <div className="mi-marquee-track">
+        {[0, 1].map((copy) => (
+          <div key={copy} style={{ display: 'flex', gap: 40 }}>
+            {items.map((item, i) => (
+              <span key={`${copy}-${i}`}>{item}</span>
+            ))}
           </div>
         ))}
       </div>
+    </div>
+  );
+}
+
+/* ============================================
+   PHOTO BAND
+   ============================================ */
+function PhotoBand({ onGetStarted }) {
+  const { t } = useLang();
+  return (
+    <section className="mi-photo-band">
+      <Tilt3D max={4} baseX={2} baseY={-2} radius={26} glare={false}>
+        <div className="mi-photo-card">
+          <img src="/images/workspace.jpg" alt={t('lp.photoAlt')} loading="lazy" />
+          <div className="mi-photo-caption">
+            <p>{t('lp.photoEyebrow')}</p>
+            <h3>{t('lp.photoTitle')}</h3>
+            <span>{t('lp.photoSub')}</span>
+            <button
+              className="jl-btn-primary"
+              style={{ marginTop: 18, background: '#FFFFFF', color: '#10131F' }}
+              onClick={onGetStarted}
+            >
+              {t('hero.cta')}
+              <ArrowRight size={16} />
+            </button>
+          </div>
+        </div>
+      </Tilt3D>
     </section>
   );
 }
 
 /* ============================================
-   WHAT IS
+   NOTES → INVOICE DEMO
    ============================================ */
-function WhatIs() {
+function NotesDemo({ onGetStarted }) {
   const { t } = useLang();
   return (
-    <section className="jl-whatis">
-      <h2 className="jl-title-center">
-        {t('whatIs.title1')}<br /> {t('whatIs.title2')}
-      </h2>
+    <section className="mi-notes" id="notes">
+      <div>
+        <span className="mi-kicker">
+          <Wand2 size={12} strokeWidth={2.6} />
+          {t('lp.notesEyebrow')}
+        </span>
+        <h2>
+          {t('lp.notesTitle1')}
+          <br />
+          <em>{t('lp.notesTitle2')}</em>
+        </h2>
+        <p className="lead">{t('lp.notesLead')}</p>
 
-      <div className="jl-two-col">
-        <div className="jl-text-col">
-          <p>{t('whatIs.p1')}</p>
-          <p>{t('whatIs.p2')}</p>
+        <ol className="mi-notes-steps">
+          {[t('lp.notesStep1'), t('lp.notesStep2'), t('lp.notesStep3')].map((step, i) => (
+            <li key={i}>
+              <span className="mi-step-num">{i + 1}</span>
+              <span>{step}</span>
+            </li>
+          ))}
+        </ol>
+
+        <button className="jl-btn-primary" style={{ marginTop: 22 }} onClick={onGetStarted}>
+          {t('lp.notesCta')}
+          <ArrowRight size={16} />
+        </button>
+      </div>
+
+      <div className="mi-convert">
+        <div className="mi-note-bubble">
+          {t('lp.noteLine1')}<br />
+          {t('lp.noteLine2')}<br />
+          {t('lp.noteLine3')}<br />
+          <del>{t('lp.noteLine4')}</del>
         </div>
 
-        <div className="jl-visual-col">
-          <div className="jl-preview-block">
-            <div className="jl-preview-row">
-              <span className="jl-preview-label">{t('whatIs.previewNum')}</span>
-              <span className="jl-preview-value">INV-000042</span>
-            </div>
-            <div className="jl-preview-row">
-              <span className="jl-preview-label">{t('whatIs.previewClient')}</span>
-              <span className="jl-preview-value">John Smith</span>
-            </div>
-            <div className="jl-preview-row">
-              <span className="jl-preview-label">{t('whatIs.previewVat')}</span>
-              <span className="jl-preview-value">18 %</span>
-            </div>
-            <div className="jl-preview-row jl-preview-row--total">
-              <span className="jl-preview-label">{t('whatIs.previewTotal')}</span>
-              <span className="jl-preview-value jl-preview-total">88 500 FCFA</span>
-            </div>
+        <div className="mi-note-arrow">
+          <ArrowRight size={18} strokeWidth={2.4} />
+        </div>
+
+        <div className="mi-invoice-mini">
+          <div className="mi-line"><span>{t('lp.mini1')}</span><span>3 × 4 500 = 13 500</span></div>
+          <div className="mi-line"><span>{t('lp.mini2')}</span><span>15 000</span></div>
+          <div className="mi-line"><span>{t('lp.mini3')}</span><span>2 × 250 = 500</span></div>
+          <div className="mi-line"><span>{t('lp.vat')} (18%)</span><span>5 220</span></div>
+          <div className="mi-total">
+            <span>{t('preview.grandTotal')}</span>
+            <strong>34 220 FCFA</strong>
           </div>
         </div>
       </div>
@@ -148,7 +241,7 @@ function WhatIs() {
 }
 
 /* ============================================
-   FEATURE CARDS
+   FEATURES
    ============================================ */
 function FeatureCards() {
   const { t } = useLang();
@@ -159,16 +252,14 @@ function FeatureCards() {
   ];
 
   return (
-    <section className="jl-features" id="fonctionnalites">
-      <div className="jl-features-grid">
-        {items.map((f, i) => (
-          <div className="jl-feature-card" key={i}>
-            <div className="jl-feature-icon">{f.icon}</div>
-            <h3>{f.title}</h3>
-            <p>{f.desc}</p>
-          </div>
-        ))}
-      </div>
+    <section className="mi-features" id="fonctionnalites">
+      {items.map((f, i) => (
+        <article className="mi-feature" key={i}>
+          <div className="mi-feature-icon">{f.icon}</div>
+          <h3>{f.title}</h3>
+          <p>{f.desc}</p>
+        </article>
+      ))}
     </section>
   );
 }
@@ -179,30 +270,44 @@ function FeatureCards() {
 function SectionUseCases() {
   const { t } = useLang();
   return (
-    <section className="jl-usecases" id="cas-usage">
-      <h2 className="jl-title-center">{t('useCases.title')}</h2>
+    <section className="mi-usecases" id="cas-usage">
+      <div className="mi-usecases-photo">
+        <img src="/images/boutique.jpg" alt={t('lp.usePhotoAlt')} loading="lazy" />
+        <span className="mi-chip">
+          <span className="mi-chip-icon"><CheckCircle2 size={13} strokeWidth={2.8} /></span>
+          {t('lp.useChip')}
+        </span>
+      </div>
 
-      <div className="jl-two-col jl-two-col--reverse">
-        <div className="jl-visual-col">
-          <div className="jl-usecases-visual">
-            <div className="jl-usecases-visual-inner">
-              <FileText size={28} className="jl-usecases-visual-icon" />
-              <div className="jl-usecases-visual-title">
-                {t('useCases.readyTitle')}
-              </div>
-              <div className="jl-usecases-visual-sub">
-                {t('useCases.readyDesc')}
-              </div>
-            </div>
+      <div>
+        <span className="mi-kicker">
+          <Users size={12} strokeWidth={2.6} />
+          {t('lp.useEyebrow')}
+        </span>
+        <h2>{t('lp.useTitle')}</h2>
+
+        <div className="mi-uc-item">
+          <PenLine size={17} strokeWidth={2.2} style={{ color: '#6C5CE7', flexShrink: 0, marginTop: 2 }} />
+          <div>
+            <h4>{t('useCases.freelancers')}</h4>
+            <p>{t('useCases.freelancersDesc')}</p>
           </div>
         </div>
 
-        <div className="jl-text-col">
-          <h3 className="jl-subheading">{t('useCases.freelancers')}</h3>
-          <p>{t('useCases.freelancersDesc')}</p>
+        <div className="mi-uc-item">
+          <Smartphone size={17} strokeWidth={2.2} style={{ color: '#6C5CE7', flexShrink: 0, marginTop: 2 }} />
+          <div>
+            <h4>{t('useCases.smallBusiness')}</h4>
+            <p>{t('useCases.smallBusinessDesc')}</p>
+          </div>
+        </div>
 
-          <h3 className="jl-subheading">{t('useCases.smallBusiness')}</h3>
-          <p>{t('useCases.smallBusinessDesc')}</p>
+        <div className="mi-uc-item">
+          <Palette size={17} strokeWidth={2.2} style={{ color: '#6C5CE7', flexShrink: 0, marginTop: 2 }} />
+          <div>
+            <h4>{t('lp.use3Title')}</h4>
+            <p>{t('lp.use3Desc')}</p>
+          </div>
         </div>
       </div>
     </section>
@@ -351,12 +456,16 @@ function Footer({ onGetStarted }) {
    ============================================ */
 export default function LandingPage({ onGetStarted }) {
   return (
-    <div className="jl-page">
+    <div className="jl-page mi-landing">
+      <span className="mi-glow mi-glow--a" aria-hidden="true" />
+      <span className="mi-glow mi-glow--b" aria-hidden="true" />
+      <span className="mi-glow mi-glow--c" aria-hidden="true" />
       <Nav onGetStarted={onGetStarted} />
       <main>
         <Hero onGetStarted={onGetStarted} />
-        <QuickStrip />
-        <WhatIs />
+        <Marquee />
+        <PhotoBand onGetStarted={onGetStarted} />
+        <NotesDemo onGetStarted={onGetStarted} />
         <FeatureCards />
         <SectionUseCases />
         <Pricing onGetStarted={onGetStarted} />
