@@ -124,7 +124,20 @@ export default async function handler(req, res) {
       if (!EMAIL_RE.test(email)) return json(res, 400, { error: "Enter a valid email address." });
 
       const user = await findUserByEmail(email);
-      if (user) {
+      // Limites adossées à la base : un seul lien par minute et par compte, cinq
+      // par 24 h. Une demande trop rapprochée répond 200 sans créer de jeton —
+      // l'écran reste neutre, l'attaquant n'apprend rien.
+      const throttle = user
+        ? await query(
+            `select
+               count(*) filter (where created_at > now() - interval '24 hours')::int as day,
+               count(*) filter (where created_at > now() - interval '60 seconds')::int as minute
+             from public.auth_tokens where user_id = $1 and type = 'reset'`,
+            [user.id],
+          )
+        : [];
+      const allowed = !!user && throttle[0] && throttle[0].minute === 0 && throttle[0].day < 5;
+      if (allowed) {
         const { token } = await createAuthToken(user.id, "reset");
         const link = `${appBaseUrl()}/update-password?token=${encodeURIComponent(token)}`;
 
