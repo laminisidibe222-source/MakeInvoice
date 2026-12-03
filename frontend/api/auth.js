@@ -3,6 +3,7 @@
 //   signup | signin | magic | magic-consume | reset | update-password | me
 // Sessions are HS256 JWTs in public.users + public.profiles.
 import { query } from "./_lib/db.js";
+import { sendMail } from "./_lib/mail.js";
 import {
   createAuthToken,
   consumeAuthToken,
@@ -125,12 +126,41 @@ export default async function handler(req, res) {
       const user = await findUserByEmail(email);
       if (user) {
         const { token } = await createAuthToken(user.id, "reset");
-        const link = `${appBaseUrl()}/update-password?token=${token}`;
+        const link = `${appBaseUrl()}/update-password?token=${encodeURIComponent(token)}`;
+
+        const text = [
+          "Bonjour,",
+          "",
+          "Quelqu'un a demandé à réinitialiser le mot de passe de votre compte MakeInvoice.",
+          "Ouvrez ce lien dans les 60 minutes :",
+          link,
+          "",
+          "Le lien ne sert qu'une fois. Si vous n'êtes pas à l'origine de la demande, ignorez cet e-mail :",
+          "votre mot de passe actuel reste valable.",
+          "",
+          "— MakeInvoice",
+        ].join("\n");
+
+        const html = `<!doctype html><html lang="fr"><body style="margin:0;padding:28px 16px;background:#F6F7FB;font-family:Inter,Arial,sans-serif;color:#111827">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;margin:0 auto;background:#fff;border:1px solid rgba(17,24,39,.10);border-radius:18px;overflow:hidden">
+    <tr><td style="padding:22px 26px 0"><p style="margin:0;font:600 11px/1 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#4F46E5">MakeInvoice</p>
+      <h1 style="margin:10px 0 0;font:700 23px/1.2 Georgia,serif">Réinitialiser votre mot de passe</h1></td></tr>
+    <tr><td style="padding:14px 26px 0;font-size:14px;line-height:1.6;color:rgba(17,24,39,.72)">
+      <p style="margin:0 0 12px">Quelqu'un a demandé un nouveau mot de passe. Ce lien ne sert qu'une fois et expire dans <strong>60 minutes</strong>.</p>
+      <p style="margin:18px 0"><a href="${link}" style="display:inline-block;background:#4F46E5;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:13px 20px;border-radius:12px">Choisir un nouveau mot de passe</a></p>
+      <p style="margin:0;font-size:12px;word-break:break-all;color:#4F46E5">${link}</p>
+      <p style="margin:18px 0 0;font-size:12.5px;color:rgba(17,24,39,.55)">Vous n'avez rien demandé ? Ignorez cet e-mail : rien n'est modifié.</p>
+    </td></tr></table></body></html>`;
+
+        try {
+          await sendMail({ to: email, subject: "Réinitialiser votre mot de passe MakeInvoice", text, html });
+        } catch (err) {
+          console.error(`[auth] envoi impossible pour ${email}: `, String(err).slice(0, 200));
+        }
+
         if (devLinksEnabled()) {
           return json(res, 200, { ok: true, devLink: link });
         }
-        // TODO: wire an email provider (Resend/SendGrid/SES) to deliver `link`.
-        console.log(`[auth] password reset link for ${email}: ${link}`);
       }
       return json(res, 200, { ok: true });
     }

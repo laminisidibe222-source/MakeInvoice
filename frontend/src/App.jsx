@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { Routes, Route, Navigate, useNavigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from './context/AuthContext.jsx';
 import { apiFetch } from './lib/api.js';
 import { formatMoney } from './utils/currencies';
 import { useLang } from './i18n/LanguageContext';
 import Auth from './components/Auth';
+import ForgotPage from './components/ForgotPage';
+import UpdatePasswordPage from './components/UpdatePasswordPage';
 import InvoiceForm from './components/InvoiceForm';
 import InvoicePreview from './components/InvoicePreview';
 import PricingSection from './components/PricingSection';
@@ -34,6 +36,7 @@ const DEFAULT_INVOICE = {
 
 function App() {
   const { session, profile, loading, signOut, refreshProfile } = useAuth();
+  const { pathname } = useLocation();
   const [invoice, setInvoice] = useState(DEFAULT_INVOICE);
   const [selectedPlan, setSelectedPlan] = useState(null);
   const [toast, setToast] = useState(null);
@@ -81,6 +84,10 @@ const toggleTheme = () => setTheme((t) => (t === 'light' ? 'dark' : 'light'));
   if (loading) {
   return <div className="loading-screen"><div className="spinner" /></div>;
 }
+
+// Récupération de compte : accessible sans session, jeton dans l'URL
+if (pathname === "/mot-de-passe-oublie") return <ForgotPage />;
+if (pathname === "/update-password") return <UpdatePasswordPage />;
 
 // Show the landing page if the user is not logged in and hasn't clicked "Get Started"
 if (!session && !showAuth) {

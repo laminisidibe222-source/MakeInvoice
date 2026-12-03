@@ -97,3 +97,7 @@ create index if not exists payments_token_idx on public.payments(provider_token)
 create index if not exists payments_status_idx on public.payments(status);
 
 comment on table public.payments is 'Saspay checkout lifecycle: one row per checkout attempt; the webhook marks it completed and upgrades the plan.';
+
+-- Récupération de compte : horodatage qui périme les sessions JWT ouvertes
+-- avant un changement de mot de passe. Additif.
+alter table public.users add column if not exists password_changed_at timestamptz not null default now();

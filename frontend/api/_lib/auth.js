@@ -102,10 +102,12 @@ export async function findProfileByUserId(userId) {
   return rows[0] ?? null;
 }
 
-export function sessionPayload(userId, email) {
+export const passwordStamp = (user) => new Date(user?.password_changed_at || 0).getTime();
+
+export function sessionPayload(userId, email, pca = Date.now()) {
   return {
     session: {
-      access_token: signSessionToken({ sub: userId, email }),
+      access_token: signSessionToken({ sub: userId, email, pca }),
       token_type: "bearer",
       user: { id: userId, email },
     },
@@ -133,6 +135,14 @@ export async function requireAuth(req) {
   const user = await findUserById(payload.sub);
   if (!user) {
     return { ok: false, status: 401, error: "Account no longer exists." };
+  }
+  // A password reset must kill every token minted before it.
+  if (typeof payload.pca !== "number" || payload.pca < passwordStamp(user)) {
+    return { ok: false, status: 401, error: "Password changed since — sign in again." };
+  }
+  // Un mot de passe volé ne doit pas rester valable 7 jours après un reset.
+  if (typeof payload.pca !== "number" || payload.pca < passwordStamp(user)) {
+    return { ok: false, status: 401, error: "Password changed since — sign in again." };
   }
   const profile = await findProfileByUserId(user.id);
   if (!profile) {

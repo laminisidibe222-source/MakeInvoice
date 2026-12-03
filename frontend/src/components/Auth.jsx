@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Mail, Lock, User as UserIcon, Eye, EyeOff, Asterisk, ArrowLeft,
 } from 'lucide-react';
@@ -8,6 +9,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { useLang } from '../i18n/LanguageContext';
 
 export default function Auth({ onBack }) {
+  const navigate = useNavigate();
   const { t } = useLang();
   const { signIn, signUp } = useAuth();
   const [mode, setMode] = useState('login');
@@ -129,6 +131,18 @@ export default function Auth({ onBack }) {
                 </button>
               </div>
             </label>
+
+            {mode === 'login' && (
+              <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: -6 }}>
+                <button
+                  type="button"
+                  className="auth2-toggle"
+                  onClick={() => navigate('/mot-de-passe-oublie')}
+                >
+                  Mot de passe oublié ?
+                </button>
+              </div>
+            )}
 
             {error && <div className="auth2-error">{error}</div>}
 
