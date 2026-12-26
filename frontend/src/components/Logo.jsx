@@ -1,9 +1,9 @@
 /**
- * Logo MakeInvoice — pastille carrée rouge corail (#F04B36) avec le M blanc,
- * mot-symbole encre et point final rouge (façon « Skot. »).
+ * Logo MakeInvoice — pastille carrée vert profond (#1E5E52) avec le M blanc
+ * et un point vert-jaune (#C4C743), mot-symbole vert profond.
  */
 export default function Logo({ size = 32, showText = true, variant = 'default' }) {
-  const wordColor = variant === 'light' ? '#FFFFFF' : '#1C1C1C';
+  const wordColor = variant === 'light' ? '#F1F8FB' : '#1E5E52';
 
   return (
     <div
@@ -20,12 +20,13 @@ export default function Logo({ size = 32, showText = true, variant = 'default' }
         style={{
           width: size,
           height: size,
-          borderRadius: size * 0.32,
+          borderRadius: size * 0.3,
           display: 'inline-flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#F04B36',
+          background: '#1E5E52',
           flexShrink: 0,
+          position: 'relative',
         }}
       >
         <svg width={size * 0.62} height={size * 0.62} viewBox="0 0 24 24" fill="none">
@@ -37,20 +38,32 @@ export default function Logo({ size = 32, showText = true, variant = 'default' }
             strokeLinejoin="round"
           />
         </svg>
+        <span
+          aria-hidden
+          style={{
+            position: 'absolute',
+            right: size * 0.12,
+            bottom: size * 0.12,
+            width: size * 0.16,
+            height: size * 0.16,
+            borderRadius: '50%',
+            background: '#C4C743',
+          }}
+        />
       </span>
 
       {showText && (
         <span
           style={{
-            fontSize: size * 0.56,
-            fontWeight: 600,
-            letterSpacing: '-0.045em',
+            fontSize: size * 0.58,
+            fontWeight: 700,
+            letterSpacing: '-0.04em',
             lineHeight: 1,
-            fontFamily: "'Inter', -apple-system, sans-serif",
+            fontFamily: "'Bricolage Grotesque', 'Inter', sans-serif",
             color: wordColor,
           }}
         >
-          MakeInvoice<span style={{ color: '#F04B36' }}>.</span>
+          MakeInvoice<span style={{ color: '#C4C743' }}>.</span>
         </span>
       )}
     </div>

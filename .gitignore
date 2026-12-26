@@ -50,3 +50,6 @@ Thumbs.db
 # QA locale
 _qa/
 frontend/_qa/
+
+# reference locale
+_ref/
