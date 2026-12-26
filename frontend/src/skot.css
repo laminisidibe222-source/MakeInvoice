@@ -263,6 +263,68 @@ body {
   box-shadow: none;
 }
 
+.mi-cta-icon {
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  box-shadow: none;
+}
+
+.mi-cta-arrow {
+  color: var(--text);
+}
+
+.mi-cta-card:hover .mi-cta-arrow {
+  color: var(--primary);
+}
+
+.mi-quota-track {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.mi-dark-card::before {
+  background: radial-gradient(circle, rgba(240, 75, 54, 0.35), transparent 70%);
+  opacity: 1;
+}
+
+.btn-download {
+  background: #1c1c1c;
+  color: #fff;
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+.btn-download:hover:not(:disabled) {
+  background: var(--primary);
+  box-shadow: none;
+  transform: none;
+}
+
+.invoice-client {
+  background: #f7f4f0;
+  border-left-color: var(--primary);
+}
+
+.invoice-totals {
+  background: #f7f4f0;
+}
+
+.invoice-table tr:hover td {
+  background: #fbfaf8;
+}
+
+.payment-modal::before {
+  background: radial-gradient(circle, rgba(240, 75, 54, 0.4), transparent 70%);
+}
+
+.pm-plan-badge {
+  background: var(--primary);
+}
+
+.mi-quota-track-fill {
+  background: var(--primary);
+}
+
 .mi-cta-card:hover {
   border-color: var(--border-strong);
   box-shadow: var(--shadow-md);
@@ -563,6 +625,15 @@ body {
 
 [data-theme="dark"] .invoice-paper {
   color: #1c1c1c;
+}
+
+[data-theme="dark"] .mi-cta-arrow,
+[data-theme="dark"] .mi-cta-sub {
+  color: #ff9e8f;
+}
+
+[data-theme="dark"] .mi-search input:focus {
+  border-color: var(--primary);
 }
 
 /* ── Tablette / mobile ────────────────────────────────────────────────── */
