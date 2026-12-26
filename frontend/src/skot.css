@@ -680,3 +680,18 @@ body {
     padding: 16px;
   }
 }
+
+/* Lien « Mot de passe oublié ? » (bouton .auth2-toggle seul) */
+.auth2-toggle {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--primary);
+  cursor: pointer;
+}
+.auth2-toggle:hover {
+  color: #7d8822;
+}
