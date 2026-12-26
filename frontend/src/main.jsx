@@ -5,6 +5,7 @@ import App from './App.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { LanguageProvider } from './i18n/LanguageContext';
 import './App.css';
+import './skot.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

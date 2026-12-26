@@ -1,0 +1,587 @@
+/* ============================================================
+   MakeInvoice — thème « Skot » (couche appliquée après App.css)
+   Canvas gris clair, cartes blanches arrondies, accent rouge corail,
+   typographie Inter serrée. S'applique à l'espace connecté, à
+   l'authentification et aux modales.
+   ============================================================ */
+
+:root {
+  --primary: #f04b36;
+  --primary-dark: #d93a26;
+  --primary-light: #fdece8;
+  --violet: #f04b36;
+  --pink: #f04b36;
+  --pink-light: #f1ece6;
+  --success: #1f7a3d;
+  --danger: #d93a26;
+  --warning: #e08a1e;
+
+  --bg: #f1f0ee;
+  --bg-soft: #ebe9e5;
+  --card-bg: #ffffff;
+  --text: #1c1c1c;
+  --text-mid: #4b4945;
+  --text-light: #8a8a86;
+  --border: #e4e1db;
+  --border-strong: #d6d2cb;
+
+  --shadow-sm: 0 1px 2px rgba(28, 28, 28, 0.04);
+  --shadow-md: 0 12px 30px rgba(28, 28, 28, 0.07);
+  --shadow-lg: 0 30px 70px rgba(28, 28, 28, 0.12);
+  --shadow-glow: 0 0 0 4px rgba(240, 75, 54, 0.14);
+
+  --radius: 24px;
+  --radius-sm: 16px;
+  --radius-xs: 12px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ── Sélecteur de langue : pastille segmentée ─────────────────────────── */
+
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 36px;
+  padding: 3px;
+  border: 0;
+  border-radius: 999px;
+  background: #e7e4df;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #6f6d68;
+  cursor: pointer;
+}
+
+.lang-switcher:hover {
+  background: #e0dcd6;
+  color: #3d3c3a;
+}
+
+.lang-switcher span {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+}
+
+.lang-switcher .lang-active {
+  background: #1c1c1c;
+  color: #fff;
+}
+
+.lang-switcher .lang-sep {
+  display: none;
+}
+
+/* ── Coque de l'application ───────────────────────────────────────────── */
+
+.mi-app-shell {
+  grid-template-columns: 236px 1fr;
+  background: var(--bg);
+}
+
+.mi-sidebar {
+  background: #fff;
+  border-right: 1px solid var(--border);
+  padding: 22px 14px;
+}
+
+.mi-sidebar-logo {
+  border-bottom-color: var(--border);
+}
+
+.mi-nav-item {
+  padding: 11px 16px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #5e5b57;
+}
+
+.mi-nav-item:hover {
+  background: #f4f2ee;
+  color: var(--text);
+}
+
+.mi-nav-item.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.mi-nav-item.active svg {
+  stroke: #fff;
+}
+
+.mi-sidebar-footer {
+  border-top-color: var(--border);
+}
+
+.mi-nav-item--logout:hover {
+  background: #fdece8;
+  color: var(--danger);
+}
+
+.mi-topbar {
+  background: rgba(241, 240, 238, 0.88);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 32px;
+}
+
+.mi-status-pill {
+  background: #fff;
+  border: 1px solid var(--border);
+  color: var(--text-mid);
+}
+
+.mi-status-dot {
+  background: var(--primary);
+  box-shadow: 0 0 0 3px rgba(240, 75, 54, 0.16);
+}
+
+.mi-quota-pill {
+  background: #1c1c1c;
+}
+
+.mi-icon-btn {
+  background: #fff;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.mi-icon-btn:hover {
+  background: #fff;
+  border-color: var(--text);
+}
+
+.mi-hamburger {
+  background: #fff;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.mi-content {
+  padding: 30px 32px 60px;
+}
+
+.mi-page-title {
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  color: var(--text);
+}
+
+.mi-page-sub {
+  color: var(--text-light);
+}
+
+/* ── Boutons ──────────────────────────────────────────────────────────── */
+
+.btn {
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.btn-generate,
+.btn-upgrade {
+  background: #1c1c1c;
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+.btn-generate:hover:not(:disabled),
+.btn-upgrade:hover:not(:disabled) {
+  background: var(--primary);
+  box-shadow: none;
+  transform: none;
+}
+
+.btn-print,
+.btn-logout {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.btn-print:hover,
+.btn-logout:hover {
+  background: #fbfaf8;
+  border-color: var(--text);
+}
+
+.btn-add {
+  background: #1c1c1c;
+  color: #fff;
+  border-radius: 999px;
+}
+
+.btn-add:hover {
+  background: var(--primary);
+}
+
+.btn-add-2 {
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 16px;
+  background: #fbfaf8;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.btn-add-2:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: #fff;
+}
+
+.item-card-remove,
+.item-card-remove:hover:not(:disabled) {
+  border-radius: 50%;
+}
+
+/* ── Tableau de bord ──────────────────────────────────────────────────── */
+
+.mi-dark-card {
+  background: #1c1c1c;
+  border-radius: 24px;
+}
+
+.mi-dark-card::before {
+  opacity: 0.5;
+}
+
+.mi-cta-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: none;
+}
+
+.mi-cta-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.mi-cta-title {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.mi-panel {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: none;
+}
+
+.mi-panel-head h2 {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.mi-panel-link,
+.mi-table-num svg {
+  color: var(--primary);
+}
+
+.mi-search input {
+  border-radius: 999px;
+  background: var(--bg);
+  border-color: transparent;
+}
+
+.mi-search input:focus {
+  background: #fff;
+  border-color: var(--text);
+  box-shadow: var(--shadow-glow);
+}
+
+.mi-table-row:hover,
+.mi-invoice-row:hover {
+  background: #fbfaf8;
+}
+
+.mi-invoice-row-icon {
+  border-radius: 50%;
+  background: #1c1c1c;
+  color: #fff;
+}
+
+/* ── Formulaire de facture ────────────────────────────────────────────── */
+
+.invoice-form-header h2,
+.preview-header h2 {
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.form-card {
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.form-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.form-card-head h3 {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.form-card-num,
+.item-card-num {
+  background: #1c1c1c;
+  color: #fff;
+  border-radius: 50%;
+}
+
+.field-label {
+  font-weight: 600;
+  color: var(--text-mid);
+}
+
+.invoice-form input,
+.invoice-form textarea,
+.invoice-form select,
+.currency-select {
+  border-radius: 14px;
+  background: #fbfaf8;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.invoice-form input:hover,
+.invoice-form textarea:hover {
+  background: #f7f5f2;
+  border-color: var(--border-strong);
+}
+
+.invoice-form input:focus,
+.invoice-form textarea:focus,
+.invoice-form select:focus {
+  background: #fff;
+  border-color: var(--text);
+  box-shadow: 0 0 0 3px rgba(28, 28, 28, 0.07);
+}
+
+.item-card {
+  background: #fbfaf8;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.item-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: none;
+}
+
+.item-card-total strong {
+  color: var(--text);
+}
+
+/* ── Aperçu / barre d'action ──────────────────────────────────────────── */
+
+.mi-action-bar {
+  padding: 8px 0 40px;
+}
+
+.invoice-paper {
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow-md);
+}
+
+/* ── Authentification ─────────────────────────────────────────────────── */
+
+.auth2-page {
+  background: #e4e4e2;
+  padding: 18px;
+}
+
+.auth2-card {
+  border-radius: 28px;
+  box-shadow: 0 40px 90px -60px rgba(0, 0, 0, 0.45);
+}
+
+.auth2-left {
+  background: #1c1c1c;
+  border-radius: 22px;
+}
+
+.auth2-left::before {
+  background: radial-gradient(circle, rgba(240, 75, 54, 0.55), transparent 70%);
+}
+
+.auth2-left::after {
+  background: radial-gradient(circle, rgba(240, 75, 54, 0.35), transparent 70%);
+}
+
+.auth2-title {
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+.auth2-input-wrap input {
+  border-radius: 14px;
+  background: #fbfaf8;
+  border-color: var(--border);
+}
+
+.auth2-input-wrap:focus-within .auth2-input-icon {
+  color: var(--primary);
+}
+
+.auth2-submit {
+  border-radius: 999px;
+  background: #1c1c1c;
+  box-shadow: none;
+}
+
+.auth2-submit:hover:not(:disabled) {
+  background: var(--primary);
+  box-shadow: none;
+}
+
+.auth2-google {
+  border-radius: 999px;
+  border-color: var(--border);
+}
+
+.auth2-toggle button:hover {
+  color: var(--primary);
+}
+
+.forgot-card,
+.update-card {
+  border-radius: 26px;
+}
+
+/* ── Tarifs / modale ──────────────────────────────────────────────────── */
+
+.plan-card,
+.pricing-card {
+  border-radius: 24px;
+  border-color: var(--border);
+}
+
+.modal-card,
+.payment-modal {
+  border-radius: 26px;
+}
+
+.toast {
+  border-radius: 999px;
+}
+
+/* ── Mode sombre : neutres chauds + rouge corail ──────────────────────── */
+
+[data-theme="dark"] body,
+[data-theme="dark"] .mi-app-shell {
+  background: #121211;
+  color: #edece8;
+}
+
+[data-theme="dark"] .mi-sidebar {
+  background: #181817;
+  border-right-color: #262523;
+}
+
+[data-theme="dark"] .mi-sidebar-logo {
+  border-bottom-color: #262523;
+}
+
+[data-theme="dark"] .mi-sidebar-footer {
+  border-top-color: #262523;
+}
+
+[data-theme="dark"] .mi-nav-item {
+  color: #a8a59f;
+}
+
+[data-theme="dark"] .mi-nav-item:hover {
+  background: #232220;
+  color: #fff;
+}
+
+[data-theme="dark"] .mi-nav-item.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+[data-theme="dark"] .mi-topbar {
+  background: rgba(18, 18, 17, 0.88);
+  border-bottom-color: #262523;
+}
+
+[data-theme="dark"] .mi-status-pill,
+[data-theme="dark"] .mi-icon-btn,
+[data-theme="dark"] .mi-hamburger {
+  background: #1d1c1b;
+  border-color: #2c2b28;
+  color: #edece8;
+}
+
+[data-theme="dark"] .mi-quota-pill {
+  background: var(--primary);
+}
+
+[data-theme="dark"] .mi-page-title {
+  color: #f6f5f2;
+}
+
+[data-theme="dark"] .mi-panel,
+[data-theme="dark"] .mi-cta-card,
+[data-theme="dark"] .form-card {
+  background: #1a1918;
+  border-color: #2a2927;
+}
+
+[data-theme="dark"] .invoice-form input,
+[data-theme="dark"] .invoice-form textarea,
+[data-theme="dark"] .invoice-form select,
+[data-theme="dark"] .item-card {
+  background: #141413;
+  border-color: #2a2927;
+  color: #edece8;
+}
+
+[data-theme="dark"] .mi-search input {
+  background: #1d1c1b;
+  color: #edece8;
+}
+
+[data-theme="dark"] .invoice-paper {
+  color: #1c1c1c;
+}
+
+/* ── Tablette / mobile ────────────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  .mi-content {
+    padding: 22px 16px 48px;
+  }
+  .mi-topbar {
+    padding: 12px 16px;
+  }
+  .mi-page-title {
+    font-size: 28px;
+  }
+  .auth2-page {
+    padding: 8px;
+  }
+  .auth2-card {
+    border-radius: 22px;
+    padding: 16px;
+  }
+}
