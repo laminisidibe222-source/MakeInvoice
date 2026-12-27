@@ -1,0 +1,704 @@
+/* ============================================================
+   MakeInvoice — tableau de bord (encre & lime)
+   Cartes blanches très arrondies, chiffres display, accents lime,
+   graphique en barres et anneau de répartition.
+   ============================================================ */
+
+.db-wrap {
+  --db-ink: #0e120f;
+  --db-lime: #c8f165;
+  --db-lime-ink: #6f8f18;
+  --db-line: rgba(14, 18, 15, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ── en-tête de page ──────────────────────────────────────── */
+
+.db-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.db-title {
+  font-family: 'Bricolage Grotesque', 'Inter', sans-serif;
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--text);
+  margin: 0;
+}
+
+.db-sub {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--text-light);
+}
+
+.db-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.db-datechip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--card-bg);
+  box-shadow: inset 0 0 0 1px var(--border);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-mid);
+  text-transform: capitalize;
+}
+
+.db-newbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--db-ink);
+  color: #fff;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+
+.db-newbtn:hover {
+  background: #232a25;
+  transform: translateY(-1px);
+}
+
+.db-newbtn svg {
+  color: var(--db-lime);
+}
+
+/* ── grille générale ──────────────────────────────────────── */
+
+.db-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 18px;
+  align-items: start;
+}
+
+.db-left {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.db-kpis {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  gap: 18px;
+}
+
+.db-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.db-side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.db-right {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ── carte d'accueil (encre) ──────────────────────────────── */
+
+.db-greet {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: radial-gradient(120% 140% at 100% 0%, #232c22 0%, #0e120f 62%);
+  color: #fff;
+}
+
+.db-greet-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(200, 241, 101, 0.16);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--db-lime);
+}
+
+.db-greet-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.db-greet-text strong {
+  display: block;
+  margin-top: 6px;
+  font-family: 'Bricolage Grotesque', 'Inter', sans-serif;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--db-lime);
+}
+
+.db-greet-text em {
+  font-style: normal;
+  font-weight: 700;
+}
+
+.db-greet-text em.is-up { color: var(--db-lime); }
+.db-greet-text em.is-down { color: #f19a8f; }
+
+.db-greet-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+}
+
+.db-greet-link:hover {
+  color: var(--db-lime);
+}
+
+/* ── cartes KPI ───────────────────────────────────────────── */
+
+.db-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  box-shadow: 0 20px 46px -40px rgba(14, 18, 15, 0.55);
+}
+
+.db-kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.db-kpi-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+.db-kpi-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--db-ink);
+}
+
+.db-kpi-value {
+  font-family: 'Bricolage Grotesque', 'Inter', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.db-kpi-value--split span {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-light);
+}
+
+.db-kpi-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--text-light);
+}
+
+.db-kpi-foot .is-up {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  color: var(--db-lime-ink);
+}
+
+.db-kpi-foot .is-down {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  color: #c0453a;
+}
+
+.db-quota {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.db-quota-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--db-lime);
+  transition: width 0.4s ease;
+}
+
+/* ── panneaux ─────────────────────────────────────────────── */
+
+.db-panel {
+  padding: 18px;
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  box-shadow: 0 20px 46px -42px rgba(14, 18, 15, 0.5);
+}
+
+.db-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.db-panel-head h2 {
+  margin: 0;
+  font-family: 'Bricolage Grotesque', 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.db-panel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-mid);
+  text-decoration: none;
+}
+
+.db-panel-link:hover {
+  color: var(--db-lime-ink);
+}
+
+.db-panel-ico {
+  color: var(--text-light);
+}
+
+/* ── liste des factures ───────────────────────────────────── */
+
+.db-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.db-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-top: 1px solid var(--db-line);
+}
+
+.db-row:first-child {
+  border-top: 0;
+}
+
+.db-row-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--bg);
+  color: var(--db-ink);
+}
+
+.db-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.db-row-main strong {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.db-row-main em {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+.db-row-date {
+  font-size: 11.5px;
+  color: var(--text-light);
+  white-space: nowrap;
+}
+
+.db-row-total {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.db-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 28px 10px;
+  font-size: 12.5px;
+  color: var(--text-light);
+  text-align: center;
+}
+
+.db-empty--sm {
+  padding: 10px;
+}
+
+/* ── graphique en barres ──────────────────────────────────── */
+
+.db-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+.db-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.db-dot--lime { background: var(--db-lime); }
+
+.db-bars {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+
+.db-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.db-bar-track {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 110px;
+  border-radius: 9px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.db-bar-fill {
+  width: 100%;
+  border-radius: 9px 9px 0 0;
+  background: linear-gradient(180deg, #d7f78c 0%, var(--db-lime) 100%);
+}
+
+.db-bar-col span {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+/* ── meilleurs clients ────────────────────────────────────── */
+
+.db-share-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.db-share-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--text-mid);
+}
+
+.db-share-top span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.db-share-top strong {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.db-share-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.db-share-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+/* ── anneau de répartition ────────────────────────────────── */
+
+.db-donut-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.db-donut {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 4px auto 16px;
+  width: 100%;
+  max-width: 210px;
+}
+
+.db-donut-svg {
+  width: 100%;
+  height: auto;
+}
+
+.db-donut-center {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.db-donut-center span {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+.db-donut-center strong {
+  font-family: 'Bricolage Grotesque', 'Inter', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.db-donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.db-donut-legend li {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  color: var(--text-mid);
+}
+
+.db-donut-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.db-donut-legend span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.db-donut-legend strong {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.db-outline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  margin-top: auto;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1.5px var(--border-strong);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  transition: background 0.16s ease;
+}
+
+.db-outline-btn:hover {
+  background: var(--bg);
+}
+
+/* ── carte promo (encre + lime) ───────────────────────────── */
+
+.db-promo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: radial-gradient(120% 130% at 100% 0%, #26301f 0%, #0e120f 60%);
+  color: #fff;
+}
+
+.db-promo-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--db-lime);
+}
+
+.db-promo h3 {
+  margin: 0;
+  font-family: 'Bricolage Grotesque', 'Inter', sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.db-promo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--db-lime);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #16240a;
+  text-decoration: none;
+  transition: transform 0.16s ease;
+}
+
+.db-promo-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* ── responsif ────────────────────────────────────────────── */
+
+@media (max-width: 1180px) {
+  .db-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .db-right {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+}
+
+@media (max-width: 900px) {
+  .db-kpis {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .db-greet {
+    grid-column: 1 / -1;
+  }
+
+  .db-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .db-kpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .db-right {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .db-row {
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+  }
+
+  .db-row-date {
+    display: none;
+  }
+}

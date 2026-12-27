@@ -11,7 +11,7 @@ export default function Sidebar({ onLogout, isOpen, onClose }) {
       <div className={`mi-sidebar-overlay ${isOpen ? 'open' : ''}`} onClick={onClose} />
       <aside className={`mi-sidebar ${isOpen ? 'mi-sidebar--open' : ''}`}>
         <div className="mi-sidebar-logo">
-          <Logo size={26} />
+          <Logo size={26} variant="light" />
         </div>
         <nav className="mi-sidebar-nav">
           <NavLink to="/" end
