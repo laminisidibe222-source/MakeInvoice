@@ -1,9 +1,9 @@
 /**
- * Logo MakeInvoice — pastille carrée vert profond (#1E5E52) avec le M blanc
- * et un point vert-jaune (#C4C743), mot-symbole vert profond.
+ * Logo MakeInvoice — pastille carrée encre (#0E120F) avec le M lime
+ * et un point lime (#C8F165), mot-symbole encre (ou blanc sur fond sombre).
  */
 export default function Logo({ size = 32, showText = true, variant = 'default' }) {
-  const wordColor = variant === 'light' ? '#F1F8FB' : '#1E5E52';
+  const wordColor = variant === 'light' ? '#FFFFFF' : '#0E120F';
 
   return (
     <div
@@ -24,7 +24,7 @@ export default function Logo({ size = 32, showText = true, variant = 'default' }
           display: 'inline-flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#1E5E52',
+          background: '#0E120F',
           flexShrink: 0,
           position: 'relative',
         }}
@@ -32,7 +32,7 @@ export default function Logo({ size = 32, showText = true, variant = 'default' }
         <svg width={size * 0.62} height={size * 0.62} viewBox="0 0 24 24" fill="none">
           <path
             d="M5 19V7.5C5 6.67 5.67 6 6.5 6H7.4C7.77 6 8.12 6.19 8.32 6.5L12 12.4L15.68 6.5C15.88 6.19 16.23 6 16.6 6H17.5C18.33 6 19 6.67 19 7.5V19"
-            stroke="white"
+            stroke="#C8F165"
             strokeWidth="2.4"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -47,7 +47,7 @@ export default function Logo({ size = 32, showText = true, variant = 'default' }
             width: size * 0.16,
             height: size * 0.16,
             borderRadius: '50%',
-            background: '#C4C743',
+            background: '#C8F165',
           }}
         />
       </span>
@@ -63,7 +63,7 @@ export default function Logo({ size = 32, showText = true, variant = 'default' }
             color: wordColor,
           }}
         >
-          MakeInvoice<span style={{ color: '#C4C743' }}>.</span>
+          MakeInvoice<span style={{ color: '#C8F165' }}>.</span>
         </span>
       )}
     </div>

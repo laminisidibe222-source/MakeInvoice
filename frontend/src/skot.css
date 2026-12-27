@@ -1,35 +1,35 @@
 /* ============================================================
-   MakeInvoice — thème « oiseau / sauge » (couche après App.css)
-   Bleu glacé #F1F8FB, vert profond #1E5E52, accent vert-jaune #C4C743,
+   MakeInvoice — thème « encre & lime » (couche après App.css)
+   Canvas gris chaud #F0F0ED, encre #0E120F, accent lime #C8F165,
    display Bricolage Grotesque. S'applique à l'espace connecté, à
    l'authentification et aux modales.
    ============================================================ */
 
 :root {
-  --primary: #1e5e52;
-  --primary-dark: #174a40;
-  --primary-light: #e3f1ee;
-  --violet: #2f7a6b;
-  --pink: #6aa596;
-  --pink-light: #e7f2ef;
-  --success: #1f7a3d;
+  --primary: #0e120f;
+  --primary-dark: #1c221d;
+  --primary-light: #eef0e9;
+  --violet: #2b332c;
+  --pink: #59615a;
+  --pink-light: #eef0e9;
+  --success: #2f7d46;
   --danger: #c0453a;
   --warning: #b98a1c;
-  --lime: #c4c743;
+  --lime: #c8f165;
 
-  --bg: #f1f8fb;
-  --bg-soft: #e8f2f6;
+  --bg: #f0f0ed;
+  --bg-soft: #e8e9e2;
   --card-bg: #ffffff;
-  --text: #16332e;
-  --text-mid: #3f645d;
-  --text-light: #7b9691;
-  --border: #d9e8ec;
-  --border-strong: #c3d9de;
+  --text: #0e120f;
+  --text-mid: #3d443e;
+  --text-light: #6a716a;
+  --border: #e3e4de;
+  --border-strong: #d2d4cc;
 
-  --shadow-sm: 0 1px 2px rgba(18, 45, 40, 0.05);
-  --shadow-md: 0 14px 34px rgba(18, 45, 40, 0.09);
-  --shadow-lg: 0 34px 80px rgba(18, 45, 40, 0.16);
-  --shadow-glow: 0 0 0 4px rgba(30, 94, 82, 0.14);
+  --shadow-sm: 0 1px 2px rgba(14, 18, 15, 0.05);
+  --shadow-md: 0 14px 34px rgba(14, 18, 15, 0.08);
+  --shadow-lg: 0 34px 80px rgba(14, 18, 15, 0.14);
+  --shadow-glow: 0 0 0 4px rgba(14, 18, 15, 0.1);
 
   --radius: 22px;
   --radius-sm: 14px;
@@ -64,7 +64,7 @@ body {
   padding: 3px;
   border: 0;
   border-radius: 999px;
-  background: #e2eff3;
+  background: #e7e8e1;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -73,8 +73,8 @@ body {
 }
 
 .lang-switcher:hover {
-  background: #d7e8ee;
-  color: #16332e;
+  background: #dcddd5;
+  color: #0e120f;
 }
 
 .lang-switcher span {
@@ -86,8 +86,8 @@ body {
 }
 
 .lang-switcher .lang-active {
-  background: #1e5e52;
-  color: #f1f8fb;
+  background: #0e120f;
+  color: #f0f0ed;
 }
 
 .lang-switcher .lang-sep {
@@ -116,17 +116,17 @@ body {
   border-radius: 999px;
   font-size: 13.5px;
   font-weight: 600;
-  color: #4c6d66;
+  color: #4a524b;
 }
 
 .mi-nav-item:hover {
-  background: #eff7f9;
+  background: #f0f0ed;
   color: var(--text);
 }
 
 .mi-nav-item.active {
   background: var(--primary);
-  color: #f1f8fb;
+  color: #f0f0ed;
 }
 
 .mi-nav-item.active svg {
@@ -143,7 +143,7 @@ body {
 }
 
 .mi-topbar {
-  background: rgba(241, 248, 251, 0.88);
+  background: rgba(255, 255, 255, 0.88);
   border-bottom: 1px solid var(--border);
   padding: 14px 32px;
 }
@@ -156,16 +156,16 @@ body {
 
 .mi-status-dot {
   background: var(--lime);
-  box-shadow: 0 0 0 3px rgba(196, 199, 67, 0.25);
+  box-shadow: 0 0 0 3px rgba(200, 241, 101, 0.25);
 }
 
 .mi-quota-pill {
   background: var(--primary);
-  color: #f1f8fb;
+  color: #f0f0ed;
 }
 
 .mi-quota-label {
-  color: rgba(241, 248, 251, 0.72);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .mi-icon-btn {
@@ -232,13 +232,13 @@ body {
 
 .btn-print:hover,
 .btn-logout:hover {
-  background: #f7fbfd;
+  background: #f6f7f2;
   border-color: var(--primary);
 }
 
 .btn-add {
   background: var(--primary);
-  color: #f1f8fb;
+  color: #f0f0ed;
   border-radius: 999px;
 }
 
@@ -249,7 +249,7 @@ body {
 .btn-add-2 {
   border: 1.5px dashed var(--border-strong);
   border-radius: 16px;
-  background: #f7fbfd;
+  background: #f6f7f2;
   color: var(--text);
   font-weight: 600;
 }
@@ -273,12 +273,12 @@ body {
 }
 
 .mi-dark-card::before {
-  background: radial-gradient(circle, rgba(196, 199, 67, 0.32), transparent 70%);
+  background: radial-gradient(circle, rgba(200, 241, 101, 0.32), transparent 70%);
   opacity: 1;
 }
 
 .mi-quota-track {
-  background: rgba(241, 248, 251, 0.22);
+  background: rgba(255, 255, 255, 0.22);
 }
 
 .mi-quota-track-fill {
@@ -309,7 +309,7 @@ body {
 }
 
 .mi-cta-card:hover .mi-cta-arrow {
-  color: #8a9526;
+  color: #7d9c1f;
 }
 
 .mi-cta-title {
@@ -354,7 +354,7 @@ body {
 
 .mi-table-row:hover,
 .mi-invoice-row:hover {
-  background: #f7fbfd;
+  background: #f6f7f2;
 }
 
 .mi-invoice-row-icon {
@@ -407,14 +407,14 @@ body {
 .invoice-form select,
 .currency-select {
   border-radius: 13px;
-  background: #f7fbfd;
+  background: #f6f7f2;
   border: 1px solid var(--border);
   color: var(--text);
 }
 
 .invoice-form input:hover,
 .invoice-form textarea:hover {
-  background: #f1f8fb;
+  background: #f0f0ed;
   border-color: var(--border-strong);
 }
 
@@ -423,11 +423,11 @@ body {
 .invoice-form select:focus {
   background: #fff;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(30, 94, 82, 0.12);
+  box-shadow: 0 0 0 3px rgba(14, 18, 15, 0.12);
 }
 
 .item-card {
-  background: #f7fbfd;
+  background: #f6f7f2;
   border: 1px solid var(--border);
   border-radius: 16px;
 }
@@ -455,7 +455,7 @@ body {
 
 .btn-download {
   background: var(--primary);
-  color: #f1f8fb;
+  color: #f0f0ed;
   border-radius: 999px;
   box-shadow: none;
 }
@@ -467,20 +467,20 @@ body {
 }
 
 .invoice-client {
-  background: #f2f8fa;
+  background: #f4f5ef;
   border-left-color: var(--primary);
 }
 
 .invoice-totals {
-  background: #f2f8fa;
+  background: #f4f5ef;
 }
 
 .invoice-table tr:hover td {
-  background: #f7fbfd;
+  background: #f6f7f2;
 }
 
 .payment-modal::before {
-  background: radial-gradient(circle, rgba(30, 94, 82, 0.35), transparent 70%);
+  background: radial-gradient(circle, rgba(14, 18, 15, 0.35), transparent 70%);
 }
 
 .pm-plan-badge {
@@ -490,7 +490,7 @@ body {
 /* ── Authentification ─────────────────────────────────────── */
 
 .auth2-page {
-  background: radial-gradient(120% 100% at 12% 8%, #bcd5ce 0%, #9dbbb4 46%, #7ea39b 100%);
+  background: radial-gradient(120% 100% at 12% 8%, #f4f4f0 0%, #ecedE5 46%, #e2e5da 100%);
 }
 
 .auth2-card {
@@ -499,16 +499,16 @@ body {
 }
 
 .auth2-left {
-  background: linear-gradient(155deg, #24695c 0%, #1e5e52 55%, #16463d 100%);
+  background: linear-gradient(155deg, #1b211c 0%, #0e120f 55%, #080b09 100%);
   border-radius: 20px;
 }
 
 .auth2-left::before {
-  background: radial-gradient(circle, rgba(196, 199, 67, 0.5), transparent 70%);
+  background: radial-gradient(circle, rgba(200, 241, 101, 0.5), transparent 70%);
 }
 
 .auth2-left::after {
-  background: radial-gradient(circle, rgba(241, 248, 251, 0.28), transparent 70%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.28), transparent 70%);
 }
 
 .auth2-title {
@@ -518,7 +518,7 @@ body {
 
 .auth2-input-wrap input {
   border-radius: 13px;
-  background: #f7fbfd;
+  background: #f6f7f2;
   border-color: var(--border);
 }
 
@@ -547,7 +547,7 @@ body {
 }
 
 .auth2-toggle button:hover {
-  color: #8a9526;
+  color: #7d9c1f;
 }
 
 .forgot-card,
@@ -574,86 +574,86 @@ body {
 
 [data-theme="dark"] body,
 [data-theme="dark"] .mi-app-shell {
-  background: #0d1b18;
-  color: #e6f1ee;
+  background: #0b0e0c;
+  color: #eef0e9;
 }
 
 [data-theme="dark"] .mi-sidebar {
-  background: #12241f;
-  border-right-color: #1e3832;
+  background: #141814;
+  border-right-color: #232a25;
 }
 
 [data-theme="dark"] .mi-sidebar-logo {
-  border-bottom-color: #1e3832;
+  border-bottom-color: #232a25;
 }
 
 [data-theme="dark"] .mi-sidebar-footer {
-  border-top-color: #1e3832;
+  border-top-color: #232a25;
 }
 
 [data-theme="dark"] .mi-nav-item {
-  color: #9fbab3;
+  color: #b6bfb6;
 }
 
 [data-theme="dark"] .mi-nav-item:hover {
-  background: #1a312b;
-  color: #f1f8fb;
+  background: #1b201c;
+  color: #f0f0ed;
 }
 
 [data-theme="dark"] .mi-nav-item.active {
-  background: #24695c;
-  color: #f1f8fb;
+  background: #232a25;
+  color: #f0f0ed;
 }
 
 [data-theme="dark"] .mi-topbar {
   background: rgba(13, 27, 24, 0.9);
-  border-bottom-color: #1e3832;
+  border-bottom-color: #232a25;
 }
 
 [data-theme="dark"] .mi-status-pill,
 [data-theme="dark"] .mi-icon-btn,
 [data-theme="dark"] .mi-hamburger {
-  background: #172c27;
-  border-color: #24423a;
-  color: #e6f1ee;
+  background: #171c18;
+  border-color: #2b342c;
+  color: #eef0e9;
 }
 
 [data-theme="dark"] .mi-quota-pill {
-  background: #24695c;
+  background: #232a25;
 }
 
 [data-theme="dark"] .mi-page-title {
-  color: #f1f8fb;
+  color: #f0f0ed;
 }
 
 [data-theme="dark"] .mi-panel,
 [data-theme="dark"] .mi-cta-card,
 [data-theme="dark"] .form-card {
-  background: #13261f;
-  border-color: #1f3a33;
+  background: #141814;
+  border-color: #262e27;
 }
 
 [data-theme="dark"] .invoice-form input,
 [data-theme="dark"] .invoice-form textarea,
 [data-theme="dark"] .invoice-form select,
 [data-theme="dark"] .item-card {
-  background: #0f1f1a;
-  border-color: #1f3a33;
-  color: #e6f1ee;
+  background: #101410;
+  border-color: #262e27;
+  color: #eef0e9;
 }
 
 [data-theme="dark"] .mi-search input {
-  background: #172c27;
-  color: #e6f1ee;
+  background: #171c18;
+  color: #eef0e9;
 }
 
 [data-theme="dark"] .invoice-paper {
-  color: #16332e;
+  color: #0e120f;
 }
 
 [data-theme="dark"] .mi-cta-arrow,
 [data-theme="dark"] .mi-cta-sub {
-  color: #9fc9bd;
+  color: #b9c4b9;
 }
 
 [data-theme="dark"] .mi-search input:focus {
@@ -693,5 +693,5 @@ body {
   cursor: pointer;
 }
 .auth2-toggle:hover {
-  color: #7d8822;
+  color: #7d9c1f;
 }
