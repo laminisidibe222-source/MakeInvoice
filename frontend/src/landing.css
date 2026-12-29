@@ -1302,6 +1302,36 @@
   .lp-plans {
     grid-template-columns: 1fr;
   }
+
+  /* Pied de page : la marque et le bouton sur une ligne, les chiffres
+     clés en pleine largeur en dessous (sinon ils s'écrasent en colonnes
+     de 20px et passent sous le bord de la carte). */
+  .lp-foot-top {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "brand cta"
+      "stats stats";
+    align-items: start;
+    gap: 22px;
+  }
+
+  .lp-foot-brand {
+    grid-area: brand;
+    max-width: none;
+  }
+
+  .lp-foot-stats {
+    grid-area: stats;
+    width: 100%;
+    gap: 18px 22px;
+  }
+
+  .lp-foot-top .lp-pill {
+    grid-area: cta;
+    justify-self: end;
+    align-self: start;
+  }
 }
 
 @media (max-width: 820px) {
@@ -1373,9 +1403,32 @@
     padding: 24px 18px 18px;
   }
 
+  .lp-foot-top {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "brand"
+      "stats"
+      "cta";
+    gap: 18px;
+  }
+
+  .lp-foot-top .lp-pill {
+    justify-self: start;
+  }
+
   .lp-foot-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 18px;
+  }
+
+  .lp-foot-links {
     gap: 14px;
+    margin-top: 22px;
+    padding-top: 18px;
+  }
+
+  .lp-foot-links nav {
+    gap: 14px 16px;
   }
 
   .lp-pill--lg {
