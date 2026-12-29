@@ -140,10 +140,7 @@ export default function InvoiceForm({ invoice, setInvoice, showErrors = false })
 
   return (
     <section className="invoice-form">
-      <div className="invoice-form-header">
-        <h2>{t('form.title')}</h2>
-        <p>{t('form.subtitle')}</p>
-      </div>
+      {/* Le titre de la page est déjà rendu par App.jsx (.mi-page-head) */}
 
       {/* 01 — Company */}
       <div className="form-card">

@@ -498,6 +498,7 @@ body {
 
 .pm-plan-badge {
   background: var(--primary);
+  color: #f0f0ed;
 }
 
 /* ── Authentification ─────────────────────────────────────── */
@@ -584,6 +585,22 @@ body {
 }
 
 /* ── Mode sombre : verts nuit + accent vert-jaune ─────────── */
+
+/* Les jetons de thème doivent basculer eux aussi : sinon les cartes
+   (dashboard, panneaux, formulaires) restent blanches et les titres
+   deviennent invisibles sur le fond sombre. */
+[data-theme="dark"] {
+  --bg: #0b0e0c;
+  --bg-soft: #141814;
+  --card-bg: #141814;
+  --text: #eef0e9;
+  --text-mid: #c3cbc2;
+  --text-light: #9aa39a;
+  --border: #232a25;
+  --border-strong: #2e3730;
+  --primary-light: #1b201c;
+  --pink-light: #1b201c;
+}
 
 [data-theme="dark"] body,
 [data-theme="dark"] .mi-app-shell {
@@ -676,6 +693,11 @@ body {
 /* ── Tablette / mobile ────────────────────────────────────── */
 
 @media (max-width: 900px) {
+  /* La sidebar passe en tiroir : la coque ne doit plus garder sa colonne de 236px,
+     sinon le contenu est écrasé sur ~150px (bug vu sur mobile). */
+  .mi-app-shell {
+    grid-template-columns: 1fr;
+  }
   .mi-content {
     padding: 22px 16px 48px;
   }
